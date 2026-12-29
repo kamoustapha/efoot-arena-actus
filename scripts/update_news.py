@@ -23,7 +23,7 @@ OUTPUT = Path(__file__).resolve().parent.parent / "data" / "articles.json"
 PER_FEED = 10  # derniers articles lus dans chaque flux
 MAX_ARTICLES = 60  # au-delà, les plus anciens sont retirés
 SUMMARY_LENGTH = 180  # sur les cartes
-TEXT_LENGTH = 900  # sur la page de l'article : l'essentiel seulement, le reste se lit chez son auteur
+TEXT_LENGTH = 1500  # sur la page de l'article : l'essentiel seulement, le reste se lit chez son auteur
 TIMEOUT = 20
 MAX_BYTES = 5_000_000
 USER_AGENT = "eFootArenaNews/1.0 (lecteur RSS)"
@@ -126,7 +126,7 @@ def to_article(entry, feed: dict, now: datetime) -> dict | None:
     # Certains sites commencent leur résumé par leur nom et le titre
     summary = re.sub(rf"^(?:\S+ )?{re.escape(title)}\s*", "", summary)
     official = feed["categorie"] != "Jeux de foot"
-    # Les autres sites ne donnent qu'un extrait : on n'affiche rien de plus
+    # Le flux des autres sites ne donne qu'un extrait, complété ensuite par page_description
     text = paragraphs(entry.get("summary", "")) if official else [summary] if summary else []
     return {
         "titre": shorten(title, 140),
@@ -147,6 +147,32 @@ def read_feed(content: bytes, feed: dict, now: datetime) -> list[dict]:
         raise ValueError("aucun article lisible")
     articles = [a for a in (to_article(e, feed, now) for e in parsed.entries) if a]
     return sorted(articles, key=lambda a: a["date"], reverse=True)[:PER_FEED]
+
+
+def page_description(content: bytes) -> str:
+    """Présentation écrite par l'auteur pour les partages, plus complète que l'extrait du flux."""
+    page = content.decode("utf-8", "replace")
+    for tag in re.findall(r"<meta\s[^>]*>", page):
+        if re.search(r"""(?:property|name)=["'](?:og:)?description["']""", tag):
+            value = re.search(r"""content=(["'])(.*?)\1""", tag, re.S)
+            if value and clean_text(value[2]):
+                return clean_text(value[2])
+    return ""
+
+
+def complete(articles: list[dict], known: set[str], reader=None) -> list[dict]:
+    """Lit la page des nouveaux articles de presse. En cas d'échec, l'extrait du flux est gardé."""
+    result = []
+    for article in articles:
+        if article["categorie"] == "Jeux de foot" and article["lien"] not in known:
+            try:
+                text = shorten(page_description((reader or download)(article["lien"])), 600)
+                if len(text) > len(" ".join(article["texte"]).rstrip("…")):
+                    article = {**article, "resume": shorten(text), "texte": [text]}
+            except Exception as error:
+                print(f"Page illisible ({error})", file=sys.stderr)
+        result.append(article)
+    return result
 
 
 def download(url: str) -> bytes:
@@ -236,7 +262,7 @@ def main() -> int:
         print("Aucune source disponible : fichier inchangé.", file=sys.stderr)
         return 1
 
-    articles = to_french(merge(known, found))
+    articles = to_french(complete(merge(known, found), {a["lien"] for a in known}))
     if articles == known:
         print("Rien de nouveau.")
         return 0

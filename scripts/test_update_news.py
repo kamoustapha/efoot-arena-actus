@@ -77,6 +77,13 @@ class UpdateNews(unittest.TestCase):
         long = self.read(item(summary="".join(f"<p>{'mot ' * 60}.</p>" for _ in range(9))))[0]["texte"]
         self.assertLessEqual(sum(map(len, long)), news.TEXT_LENGTH)
 
+    def test_presentation_de_la_page(self):
+        page = """<meta name="viewport" content="x"><meta property="og:description" content="L&#039;article complet, avec plus de détails." />""".encode()
+        articles = self.read(item(summary="Court [&#8230;]"), categorie="Jeux de foot")
+        self.assertEqual(news.complete(articles, set(), lambda url: page)[0]["texte"], ["L'article complet, avec plus de détails."])
+        self.assertEqual(news.complete(articles, {articles[0]["lien"]}, lambda url: page), articles)
+        self.assertEqual(news.complete(articles, set(), lambda url: b"<html>"), articles)
+
     def test_long_texte_traduit_par_morceaux(self):
         sent = []
         text = " ".join(f"Phrase numéro {i} avec quelques mots." for i in range(40))
