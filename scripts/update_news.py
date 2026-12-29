@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 from calendar import timegm
 from datetime import datetime, timezone
@@ -25,6 +26,9 @@ SUMMARY_LENGTH = 180  # court extrait seulement : l'article se lit chez son aute
 TIMEOUT = 20
 MAX_BYTES = 5_000_000
 USER_AGENT = "eFootArenaNews/1.0 (lecteur RSS)"
+# Service gratuit, sans compte : environ 5 000 caractères par jour. Le reste attend le passage suivant.
+TRANSLATOR = "https://api.mymemory.translated.net/get"
+MAX_TRANSLATIONS = 12
 
 # Les sites généralistes ne sont gardés que si le titre parle de football.
 FOOTBALL = re.compile(r"e-?football|ea sports fc|football|\bufl\b", re.I)
@@ -110,11 +114,45 @@ def download(url: str) -> bytes:
     return content
 
 
+def translate(text: str, source: str) -> str:
+    """Traduit un court texte en français. Lève une erreur si le service ne répond pas correctement."""
+    if not text:
+        return ""
+    query = urllib.parse.urlencode({"q": text, "langpair": f"{source}|fr", "mt": 1})
+    answer = json.loads(download(f"{TRANSLATOR}?{query}"))
+    result = clean_text((answer.get("responseData") or {}).get("translatedText") or "")
+    if str(answer.get("responseStatus")) != "200" or answer.get("quotaFinished") or not result or "MYMEMORY WARNING" in result.upper():
+        raise ValueError("traduction refusée ou limite du jour atteinte")
+    # Mots du jeu que le service traduit mal
+    if text.startswith("Epic:"):
+        result = re.sub(r"^[^:]+:\s*", "Épique : ", result)
+    if re.search(r"\bgoals?\b", text, re.I):
+        result = re.sub(r"objectif", lambda m: "BUT" if m[0].isupper() else "but", result, flags=re.I)
+    return result
+
+
+def to_french(articles: list[dict], translator=translate) -> list[dict]:
+    """Traduit les articles étrangers. En cas de panne, ils restent tels quels et seront repris au prochain passage."""
+    result, done, stopped = [], 0, False
+    for article in articles:
+        if article["langue"] != "fr" and not stopped and done < MAX_TRANSLATIONS:
+            try:
+                title, summary = (translator(article[k], article["langue"]) for k in ("titre", "resume"))
+                article = {**article, "titre": shorten(title, 160), "resume": shorten(summary, SUMMARY_LENGTH + 60), "langue": "fr", "titre_original": article["titre"]}
+                done += 1
+            except Exception as error:
+                stopped = True
+                print(f"Traduction interrompue ({error})", file=sys.stderr)
+        result.append(article)
+    print(f"{done} article(s) traduit(s)")
+    return result
+
+
 def merge(known: list[dict], found: list[dict]) -> list[dict]:
     """Ajoute les nouveaux articles. Un doublon a le même lien ou le même titre ; la version connue est gardée."""
     links, titles, result = set(), set(), []
     for article in [*known, *found]:
-        key = title_key(article["titre"])
+        key = title_key(article.get("titre_original") or article["titre"])
         if article["lien"] in links or key in titles:
             continue
         links.add(article["lien"])
@@ -139,7 +177,7 @@ def main() -> int:
         print("Aucune source disponible : fichier inchangé.", file=sys.stderr)
         return 1
 
-    articles = merge(known, found)
+    articles = to_french(merge(known, found))
     if articles == known:
         print("Rien de nouveau.")
         return 0

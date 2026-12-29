@@ -1,7 +1,9 @@
 """Tests sans réseau : python -m unittest discover -s scripts"""
+import json
 import re
 import unittest
 from datetime import datetime, timezone
+from unittest import mock
 
 import update_news as news
 
@@ -64,6 +66,38 @@ class UpdateNews(unittest.TestCase):
         kept = news.merge(many, [])
         self.assertEqual((len(kept), kept[0]["titre"]), (news.MAX_ARTICLES, "T79"))
         self.assertEqual(news.merge(kept, []), kept)
+
+    def test_traduction(self):
+        english, french = self.read(item("Epic: Alex"), item("Déjà", "https://ex.com/b"))
+        english = {**english, "langue": "en"}
+        a, b = news.to_french([english, french], lambda text, source: f"{source}:{text}")
+        self.assertEqual((a["titre"], a["resume"], a["langue"], a["titre_original"]), ("en:Epic: Alex", "en:Texte", "fr", "Epic: Alex"))
+        self.assertEqual(b, french)
+        # Relu dans le flux, un article déjà traduit n'est ni ajouté ni remplacé
+        self.assertEqual(news.merge([a], [english, {**english, "lien": "https://ex.com/c"}]), [a])
+
+    def test_traduction_en_panne(self):
+        calls = []
+
+        def broken(text, source):
+            calls.append(text)
+            raise ValueError("panne")
+
+        articles = [{**a, "langue": "en"} for a in self.read(item(), item("B", "https://ex.com/b"))]
+        self.assertEqual(news.to_french(articles, broken), articles)
+        self.assertEqual(len(calls), 1)
+
+    def test_reponse_du_traducteur(self):
+        def answer(text, status=200, **more):
+            return json.dumps({"responseStatus": status, "responseData": {"translatedText": text}, **more}).encode()
+
+        with mock.patch.object(news, "download", return_value=answer("Épopée : Alex")):
+            self.assertEqual(news.translate("Epic: Alex", "en"), "Épique : Alex")
+        with mock.patch.object(news, "download", return_value=answer("UN OBJECTIF")):
+            self.assertEqual(news.translate("A GOAL", "en"), "UN BUT")
+        for bad in (answer(None), answer("x", 429), answer("x", quotaFinished=True), answer("MYMEMORY WARNING: LIMIT")):
+            with mock.patch.object(news, "download", return_value=bad), self.assertRaises(ValueError):
+                news.translate("Hello", "en")
 
     def test_aucune_adresse_de_flux_en_double(self):
         urls = [f["url"] for f in news.FEEDS]

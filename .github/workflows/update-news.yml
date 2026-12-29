@@ -2,8 +2,8 @@ name: Actualités eFootball
 
 on:
   schedule:
-    # Chaque jour à 6 h 17 (heure de Dakar). GitHub peut avoir un peu de retard.
-    - cron: "17 6 * * *"
+    # Chaque jour à 6 h 17 et 18 h 17 (heure de Dakar) : le second passage reprend une traduction manquée.
+    - cron: "17 6,18 * * *"
   workflow_dispatch:
 
 permissions:
