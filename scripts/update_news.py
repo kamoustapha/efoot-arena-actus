@@ -1,0 +1,154 @@
+"""Met à jour data/articles.json à partir de flux RSS.
+
+Usage : python scripts/update_news.py
+Pour ajouter une source, complétez FEEDS. Le fichier n'est réécrit que s'il y a du nouveau.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+from calendar import timegm
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+import feedparser
+
+OUTPUT = Path(__file__).resolve().parent.parent / "data" / "articles.json"
+PER_FEED = 10  # derniers articles lus dans chaque flux
+MAX_ARTICLES = 60  # au-delà, les plus anciens sont retirés
+SUMMARY_LENGTH = 180  # court extrait seulement : l'article se lit chez son auteur
+TIMEOUT = 20
+MAX_BYTES = 5_000_000
+USER_AGENT = "eFootArenaNews/1.0 (lecteur RSS)"
+
+# Les sites généralistes ne sont gardés que si le titre parle de football.
+FOOTBALL = re.compile(r"e-?football|ea sports fc|football|\bufl\b", re.I)
+ESPORT = re.compile(r"championship|e-?sports?\b|tournament|tournoi|\bfinals?\b|\bfinales?\b|\bvs\.?\s", re.I)
+
+# « langue » est celle des articles ; « filtre » s'applique au titre.
+FEEDS = [
+    # Chaîne mondiale de Konami. Attention : « @eFootball » est un homonyme sans rapport.
+    {"source": "eFootball sur YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQdSC4folRoUuPC3iiRkfFQ", "categorie": "Vidéos", "langue": "en"},
+    {"source": "eFootball sur Steam", "url": "https://store.steampowered.com/feeds/news/app/1665460/", "categorie": "Actualités du jeu", "langue": "en"},
+    {"source": "ActuGaming", "url": "https://www.actugaming.net/feed/", "categorie": "Jeux de foot", "langue": "fr", "filtre": FOOTBALL},
+    {"source": "Jeuxvideo.com", "url": "https://www.jeuxvideo.com/rss/rss.xml", "categorie": "Jeux de foot", "langue": "fr", "filtre": FOOTBALL},
+    {"source": "Gamekult", "url": "https://www.gamekult.com/feed.xml", "categorie": "Jeux de foot", "langue": "fr", "filtre": FOOTBALL},
+]
+
+
+def clean_text(value: str) -> str:
+    """Texte simple : sans balises, adresses ni mots-dièse."""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    text = re.sub(r"https?://\S+|(?<!\w)#\w+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def shorten(text: str, length: int = SUMMARY_LENGTH) -> str:
+    if len(text) <= length:
+        return text
+    return text[:length].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
+
+
+def clean_link(link: str) -> str | None:
+    """Adresse sans paramètres de suivi, ou None si ce n'est pas une adresse web."""
+    parts = urlsplit((link or "").strip())
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return None
+    query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if not k.lower().startswith("utm_")])
+    return urlunsplit(("https", parts.netloc.lower(), parts.path, query, ""))
+
+
+def title_key(title: str) -> str:
+    plain = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    # Un titre sans lettre latine garde sa forme d'origine : sinon ils se ressembleraient tous
+    return re.sub(r"[^a-z0-9]+", " ", plain).strip() or title
+
+
+def to_article(entry, feed: dict, now: datetime) -> dict | None:
+    title, link = clean_text(entry.get("title", "")), clean_link(entry.get("link", ""))
+    if not title or not link:
+        return None
+    if feed.get("filtre") and not feed["filtre"].search(title):
+        return None
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    date = min(datetime.fromtimestamp(timegm(parsed), timezone.utc), now) if parsed else now
+    # WordPress termine l'extrait par « […] L'article … est apparu en premier sur … »
+    summary = re.sub(r"\s*\[(?:…|\.\.\.)\].*$", "…", clean_text(entry.get("summary", "")))
+    # Certains sites commencent leur résumé par leur nom et le titre
+    summary = re.sub(rf"^(?:\S+ )?{re.escape(title)}\s*", "", summary)
+    official = feed["categorie"] != "Jeux de foot"
+    return {
+        "titre": shorten(title, 140),
+        "resume": shorten(summary),
+        "lien": link,
+        "date": date.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "categorie": "Esport" if official and ESPORT.search(title) else feed["categorie"],
+        "source": feed["source"],
+        "langue": feed["langue"],
+    }
+
+
+def read_feed(content: bytes, feed: dict, now: datetime) -> list[dict]:
+    parsed = feedparser.parse(content)
+    if not parsed.entries:
+        raise ValueError("aucun article lisible")
+    articles = [a for a in (to_article(e, feed, now) for e in parsed.entries) if a]
+    return sorted(articles, key=lambda a: a["date"], reverse=True)[:PER_FEED]
+
+
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        content = response.read(MAX_BYTES + 1)
+    if len(content) > MAX_BYTES:
+        raise ValueError("flux trop volumineux")
+    return content
+
+
+def merge(known: list[dict], found: list[dict]) -> list[dict]:
+    """Ajoute les nouveaux articles. Un doublon a le même lien ou le même titre ; la version connue est gardée."""
+    links, titles, result = set(), set(), []
+    for article in [*known, *found]:
+        key = title_key(article["titre"])
+        if article["lien"] in links or key in titles:
+            continue
+        links.add(article["lien"])
+        titles.add(key)
+        result.append(article)
+    return sorted(result, key=lambda a: a["date"], reverse=True)[:MAX_ARTICLES]
+
+
+def main() -> int:
+    known = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else []
+    now = datetime.now(timezone.utc)
+    found, failures = [], 0
+    for feed in FEEDS:
+        try:
+            articles = read_feed(download(feed["url"]), feed, now)
+            found += articles
+            print(f"{feed['source']} : {len(articles)} article(s) lu(s)")
+        except Exception as error:  # une source en panne n'arrête pas les autres
+            failures += 1
+            print(f"{feed['source']} : indisponible ({error})", file=sys.stderr)
+    if failures == len(FEEDS):
+        print("Aucune source disponible : fichier inchangé.", file=sys.stderr)
+        return 1
+
+    articles = merge(known, found)
+    if articles == known:
+        print("Rien de nouveau.")
+        return 0
+    links = {a["lien"] for a in known}
+    OUTPUT.parent.mkdir(exist_ok=True)
+    OUTPUT.write_text(json.dumps(articles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{sum(a['lien'] not in links for a in articles)} nouvel(s) article(s), {len(articles)} au total.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,75 @@
+"""Tests sans réseau : python -m unittest discover -s scripts"""
+import re
+import unittest
+from datetime import datetime, timezone
+
+import update_news as news
+
+NOW = datetime(2026, 12, 29, 12, tzinfo=timezone.utc)
+FEED = {"source": "Test", "url": "", "categorie": "Vidéos", "langue": "fr"}
+
+
+def rss(*items: str) -> bytes:
+    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>T</title>{"".join(items)}</channel></rss>'.encode()
+
+
+def item(title="Titre", link="https://ex.com/a", date="Mon, 28 Dec 2026 10:00:00 +0000", summary="Texte"):
+    return f"<item><title><![CDATA[{title}]]></title><link>{link}</link><pubDate>{date}</pubDate><description><![CDATA[{summary}]]></description></item>"
+
+
+class UpdateNews(unittest.TestCase):
+    def read(self, *items, **feed):
+        return news.read_feed(rss(*items), {**FEED, **feed}, NOW)
+
+    def test_article_nettoye(self):
+        [a] = self.read(item("L&#39;été <b>eFootball</b>", "http://EX.com/a?utm_source=x&id=2#b", summary='<p>Bonjour</p><script>x</script> https://t.co/a #tag ' + "mot " * 100))
+        self.assertEqual(a["titre"], "L'été eFootball")
+        self.assertEqual(a["lien"], "https://ex.com/a?id=2")
+        self.assertEqual(a["date"], "2026-12-28T10:00:00Z")
+        self.assertLessEqual(len(a["resume"]), news.SUMMARY_LENGTH + 1)
+        self.assertNotRegex(a["resume"], r"[<>#]|https?:")
+
+    def test_titre_repete_dans_le_resume(self):
+        self.assertEqual(self.read(item("Mon titre", summary="Site.net Mon titre La suite"))[0]["resume"], "La suite")
+        self.assertEqual(self.read(item(summary="Début [&#8230;] L'article Titre est apparu en premier"))[0]["resume"], "Début…")
+
+    def test_dix_derniers_du_plus_recent_au_plus_ancien(self):
+        articles = self.read(*[item(f"Titre {d}", f"https://ex.com/{d}", f"{d:02} Dec 2026 10:00:00 +0000") for d in range(1, 16)])
+        self.assertEqual([a["titre"] for a in articles], [f"Titre {d}" for d in range(15, 5, -1)])
+
+    def test_liens_dangereux_ignores(self):
+        self.assertEqual(self.read(item(link="javascript:alert(1)"), item(link="/relatif")), [])
+
+    def test_filtre_et_categorie(self):
+        titles = [a["titre"] for a in self.read(item("GTA 6"), item("EA Sports FC 27", "https://ex.com/b"), filtre=news.FOOTBALL)]
+        self.assertEqual(titles, ["EA Sports FC 27"])
+        self.assertEqual(self.read(item("MOBILE FINAL: A vs B"))[0]["categorie"], "Esport")
+
+    def test_date_absente_ou_future(self):
+        for date in ("", "Fri, 01 Jan 2100 10:00:00 +0000"):
+            self.assertEqual(self.read(item(date=date))[0]["date"], "2026-12-29T12:00:00Z")
+
+    def test_flux_illisible(self):
+        with self.assertRaises(ValueError):
+            news.read_feed(b"<html>maintenance</html>", FEED, NOW)
+
+    def test_doublons(self):
+        a, b, c = self.read(item("Été : FC", "https://ex.com/1"), item("ete fc", "https://ex.com/2"), item("Autre", "https://ex.com/1?utm_medium=rss"))
+        self.assertEqual(news.merge([a], [b, c]), [a])
+        self.assertEqual(len(news.merge([], [{**a, "titre": "日本", "lien": "x"}, {**a, "titre": "東京", "lien": "y"}])), 2)
+
+    def test_plafond(self):
+        [a] = self.read(item())
+        many = [{**a, "titre": f"T{i}", "lien": f"l{i}", "date": f"2026-01-01T00:{i // 60:02}:{i % 60:02}Z"} for i in range(80)]
+        kept = news.merge(many, [])
+        self.assertEqual((len(kept), kept[0]["titre"]), (news.MAX_ARTICLES, "T79"))
+        self.assertEqual(news.merge(kept, []), kept)
+
+    def test_aucune_adresse_de_flux_en_double(self):
+        urls = [f["url"] for f in news.FEEDS]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertTrue(all(re.match(r"https://", u) for u in urls))
+
+
+if __name__ == "__main__":
+    unittest.main()
