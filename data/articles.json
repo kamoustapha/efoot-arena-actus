@@ -1,7 +1,14 @@
 [
   {
     "titre": "Épique : Piemonte BN",
-    "resume": "En plus des 3 joueurs Épiques et des 8 joueurs vedettes listés, 139 autres joueurs en activité figurent dans la liste de joueurs spéciaux.",
+    "resume": "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « Piemonte BN ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité. Les…",
+    "texte": [
+      "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « Piemonte BN ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/6aa0c4ca3846a5b30fdd5ba4cc8f76089f226152.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/756205396310363209",
     "date": "2026-12-28T07:18:19Z",
     "categorie": "Actualités du jeu",
@@ -12,6 +19,10 @@
   {
     "titre": "EA Sports FC 27 dévoile la seconde équipe Winter Wildcards",
     "resume": "EA Sports FC 27 nous propose la seconde équipe Winter Wildcards. Les cartes sont disponibles…",
+    "texte": [
+      "EA Sports FC 27 nous propose la seconde équipe Winter Wildcards. Les cartes sont disponibles…"
+    ],
+    "image": "https://static.actugaming.net/media/2026/12/ea-sports-fc-27-winter-wildcards-affiche.jpg",
     "lien": "https://www.actugaming.net/ea-sports-fc-27-devoile-la-seconde-equipe-winter-wildcards-843921/",
     "date": "2026-12-26T10:24:52Z",
     "categorie": "Jeux de foot",
@@ -21,6 +32,10 @@
   {
     "titre": "EA Sports FC 27 dévoile la quinzième Team Of The Week",
     "resume": "EA Sports FC 27 vient d’annoncer la quinzième Team Of The Week. Les joueurs et…",
+    "texte": [
+      "EA Sports FC 27 vient d’annoncer la quinzième Team Of The Week. Les joueurs et…"
+    ],
+    "image": "https://static.actugaming.net/media/2026/07/ea-sports-fc-27.jpg",
     "lien": "https://www.actugaming.net/ea-sports-fc-27-devoile-la-quinzieme-team-of-the-week-843752/",
     "date": "2026-12-23T18:30:29Z",
     "categorie": "Jeux de foot",
@@ -30,6 +45,11 @@
   {
     "titre": "🔥 BlueFin_Ahim contre usmakabyle : quel arrêt sur la ligne !",
     "resume": "Un arrêt incroyable juste sur la ligne. La réaction du commentateur dit tout.",
+    "texte": [
+      "Un arrêt incroyable, juste sur la ligne, pendant le match entre BlueFin_Ahim et usmakabyle.",
+      "La réaction du commentateur dit tout ! L'action est à voir dans cette courte vidéo."
+    ],
+    "image": "https://i.ytimg.com/vi/vOYkW2Tnd1I/hqdefault.jpg",
     "lien": "https://www.youtube.com/shorts/vOYkW2Tnd1I",
     "date": "2026-12-23T12:45:24Z",
     "categorie": "Esport",
@@ -40,6 +60,11 @@
   {
     "titre": "👀 Rentao : un but à ne pas manquer",
     "resume": "Une contre-attaque parfaite et une finition pleine de sang-froid.",
+    "texte": [
+      "Rentao marque après une contre-attaque parfaite, terminée avec beaucoup de sang-froid.",
+      "Un bon exemple à regarder pour travailler vos contre-attaques."
+    ],
+    "image": "https://i.ytimg.com/vi/3iLoCktK4Mw/hqdefault.jpg",
     "lien": "https://www.youtube.com/shorts/3iLoCktK4Mw",
     "date": "2026-12-23T11:30:26Z",
     "categorie": "Vidéos",
@@ -50,6 +75,11 @@
   {
     "titre": "🤯 CRM_CHEFSAMU fait 3-2 avec un but superbe",
     "resume": "Une finale mobile pleine de suspense ! Rentao et Uwu se poussent dans leurs derniers retranchements.",
+    "texte": [
+      "CRM_CHEFSAMU fait passer le score à 3-2 avec un but superbe, en pleine finale mobile.",
+      "Konami décrit une finale pleine de suspense, où les deux adversaires se poussent jusqu'à leurs limites."
+    ],
+    "image": "https://i.ytimg.com/vi/OZnKewtzFXA/hqdefault.jpg",
     "lien": "https://www.youtube.com/shorts/OZnKewtzFXA",
     "date": "2026-12-23T11:15:17Z",
     "categorie": "Vidéos",
@@ -59,7 +89,13 @@
   },
   {
     "titre": "eFootball™ v6.2, mise à jour visuelle | Bande-annonce",
-    "resume": "Avez-vous vu les derniers progrès graphiques d'eFootball™ ? Des images plus immersives, un meilleur éclairage et des effets de pelouse réalistes…",
+    "resume": "Konami présente les derniers progrès graphiques d'eFootball™ dans cette bande-annonce de la version 6.2. Les images sont plus immersives, l'éclairage est meilleur et la pelouse…",
+    "texte": [
+      "Konami présente les derniers progrès graphiques d'eFootball™ dans cette bande-annonce de la version 6.2.",
+      "Les images sont plus immersives, l'éclairage est meilleur et la pelouse est plus réaliste.",
+      "Que vous reveniez au jeu ou que vous débutiez, Konami invite tout le monde à en profiter pendant les fêtes. Le jeu est gratuit."
+    ],
+    "image": "https://i.ytimg.com/vi/FCgWXM9umEY/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=FCgWXM9umEY",
     "date": "2026-12-22T14:00:11Z",
     "categorie": "Vidéos",
@@ -69,7 +105,14 @@
   },
   {
     "titre": "Épique : attaquants de clubs européens",
-    "resume": "En plus des 3 joueurs Épiques et des 8 joueurs vedettes listés, 139 autres joueurs en activité figurent dans la liste de joueurs spéciaux.",
+    "resume": "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux consacrée aux attaquants de clubs européens. On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres…",
+    "texte": [
+      "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux consacrée aux attaquants de clubs européens. On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/10fa99efac88e7e9c98848c7730bf74e53941c03.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/756205396310361832",
     "date": "2026-12-22T09:45:46Z",
     "categorie": "Actualités du jeu",
@@ -79,7 +122,13 @@
   },
   {
     "titre": "FINALE MOBILE : CRM_CHEFSAMU contre Rentao | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "La finale sur mobile entre CRM_CHEFSAMU et Rentao, jouée pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le samedi…",
+    "texte": [
+      "La finale sur mobile entre CRM_CHEFSAMU et Rentao, jouée pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/rEthlQhy2Vs/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=rEthlQhy2Vs",
     "date": "2026-12-21T16:07:05Z",
     "categorie": "Esport",
@@ -89,7 +138,13 @@
   },
   {
     "titre": "FINALE CONSOLE : FATE_ALHACKER contre usmakabyle | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "La finale sur console entre FATE_ALHACKER et usmakabyle, jouée pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le…",
+    "texte": [
+      "La finale sur console entre FATE_ALHACKER et usmakabyle, jouée pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/C4h07sBCzqQ/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=C4h07sBCzqQ",
     "date": "2026-12-21T16:06:06Z",
     "categorie": "Esport",
@@ -99,7 +154,13 @@
   },
   {
     "titre": "Match de groupe : CRM_CHEFSAMU contre MAVERICK | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "Un match de groupe entre CRM_CHEFSAMU et MAVERICK, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le samedi…",
+    "texte": [
+      "Un match de groupe entre CRM_CHEFSAMU et MAVERICK, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/POOBrLLkE7Y/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=POOBrLLkE7Y",
     "date": "2026-12-21T16:05:28Z",
     "categorie": "Esport",
@@ -109,7 +170,13 @@
   },
   {
     "titre": "Match de groupe : Rio_eFootball contre MAVERICK | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "Un match de groupe entre Rio_eFootball et MAVERICK, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le samedi…",
+    "texte": [
+      "Un match de groupe entre Rio_eFootball et MAVERICK, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/GTM2XMFnmCA/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=GTM2XMFnmCA",
     "date": "2026-12-21T16:04:15Z",
     "categorie": "Esport",
@@ -119,7 +186,13 @@
   },
   {
     "titre": "Match de groupe : MAVERICK contre Rentao | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "Un match de groupe entre MAVERICK et Rentao, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le samedi 19…",
+    "texte": [
+      "Un match de groupe entre MAVERICK et Rentao, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/kTNYkI4gQG4/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=kTNYkI4gQG4",
     "date": "2026-12-21T16:03:29Z",
     "categorie": "Esport",
@@ -129,7 +202,13 @@
   },
   {
     "titre": "Match de groupe : Henrykinh0 contre BlueFin_Ahim | Finales de club BVB, eFootball™ Championship 2027",
-    "resume": "Finales de club du Borussia Dortmund, eFootball™ Championship 2027, samedi 19 décembre 2026.",
+    "resume": "Un match de groupe entre Henrykinh0 et BlueFin_Ahim, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027. La rencontre a eu lieu le…",
+    "texte": [
+      "Un match de groupe entre Henrykinh0 et BlueFin_Ahim, joué pendant les finales de club du Borussia Dortmund (BVB) de l'eFootball™ Championship 2027.",
+      "La rencontre a eu lieu le samedi 19 décembre 2026. Regardez la vidéo ci-dessus pour la revivre en entier.",
+      "Les événements de club font partie de l'eFootball™ Championship, la compétition officielle de Konami."
+    ],
+    "image": "https://i.ytimg.com/vi/aUKpCHYBPh0/hqdefault.jpg",
     "lien": "https://www.youtube.com/watch?v=aUKpCHYBPh0",
     "date": "2026-12-21T16:02:24Z",
     "categorie": "Esport",
@@ -139,7 +218,14 @@
   },
   {
     "titre": "Épique : Alex",
-    "resume": "Les joueurs Épiques rappellent une grande performance réalisée lors d'une saison précise de leur carrière. Leurs cartes ont un design unique, inspiré de photos de cette saison…",
+    "resume": "Une carte Épique d'Alex arrive dans eFootball, avec des joueurs vedettes. Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de…",
+    "texte": [
+      "Une carte Épique d'Alex arrive dans eFootball, avec des joueurs vedettes.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/f5a63d6fab8258875bfc80b8ee9c6cf697460e7b.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/648118363883569739",
     "date": "2026-12-11T10:38:18Z",
     "categorie": "Actualités du jeu",
@@ -149,7 +235,14 @@
   },
   {
     "titre": "Épique : München RW",
-    "resume": "En plus des 3 joueurs Épiques et des 8 joueurs vedettes listés, 139 autres joueurs en activité figurent dans la liste de joueurs spéciaux.",
+    "resume": "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « München RW ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité. Les…",
+    "texte": [
+      "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « München RW ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/c638d771a49a95c4ba4df0c925bc60c537ee8dd8.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/648118363883569737",
     "date": "2026-12-11T10:31:42Z",
     "categorie": "Actualités du jeu",
@@ -159,7 +252,15 @@
   },
   {
     "titre": "Campagne « Jouons tous ensemble »",
-    "resume": "Dès la sortie de la v6.2.0, profitez de la nouvelle fonction Communauté, qui permet aux joueurs d'échanger de plusieurs façons ! Des campagnes à plusieurs sont aussi organisées…",
+    "resume": "Depuis la version 6.2.0, eFootball propose les Communautés : des groupes où les joueurs se retrouvent, se font des amis et jouent ensemble. Pour l'occasion, Konami a organisé une…",
+    "texte": [
+      "Depuis la version 6.2.0, eFootball propose les Communautés : des groupes où les joueurs se retrouvent, se font des amis et jouent ensemble. Pour l'occasion, Konami a organisé une campagne à plusieurs.",
+      "Dates : du 3 décembre 2026 à 2 h au 17 décembre 2026 à 1 h 59 (heure de Dakar).",
+      "Cadeau de connexion : un tirage gratuit « joueurs vedettes du FC Barcelone » pour ceux qui se connectent pendant la campagne.",
+      "Espace des campagnes : chaque match joué fait avancer sur une carte où l'on choisit son chemin, donc ses récompenses. En finissant toute la carte, on reçoit un joueur Show Time du FC Barcelone au choix : Wojciech Szczęsny, Gabriel Jesus ou Gavi.",
+      "Événements : « Champions d'Espagne » contre l'ordinateur, puis « Flexible : FC Barcelone » à partir du 10 décembre, où l'on choisit la difficulté du match."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/2b751090ed0b49f854a1483ae11edb8b40f0ae9d.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/701034937717883744",
     "date": "2026-12-09T05:15:38Z",
     "categorie": "Actualités du jeu",
@@ -169,7 +270,14 @@
   },
   {
     "titre": "Épique : légendes au poste de latéral, Black Friday",
-    "resume": "Les joueurs Épiques rappellent une grande performance réalisée lors d'une saison précise de leur carrière. Leurs cartes ont un design unique, inspiré de photos de cette saison…",
+    "resume": "Pour le Black Friday, eFootball met à l'honneur de grands latéraux avec des cartes Épiques. Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une…",
+    "texte": [
+      "Pour le Black Friday, eFootball met à l'honneur de grands latéraux avec des cartes Épiques.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/c41dd0d46e9e384e300d40a235914e8778a50c0c.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/701034303005394866",
     "date": "2026-11-30T01:08:47Z",
     "categorie": "Actualités du jeu",
@@ -179,7 +287,14 @@
   },
   {
     "titre": "Épique : Madrid Chamartin B",
-    "resume": "En plus des 3 joueurs Épiques et des 8 joueurs vedettes listés, 139 autres joueurs en activité figurent dans la liste de joueurs spéciaux.",
+    "resume": "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « Madrid Chamartin B ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité…",
+    "texte": [
+      "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux, « Madrid Chamartin B ». On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/3e3e2fbd6e4717b1fb6b5080e44eed17adbdf484.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/701033669261788451",
     "date": "2026-11-24T11:37:14Z",
     "categorie": "Actualités du jeu",
@@ -189,7 +304,15 @@
   },
   {
     "titre": "Campagne BLACK FRIDAY",
-    "resume": "Un ticket Platine est disponible dans l'espace des campagnes ! Tentez de gagner 5 000 pièces eFootball™. Thierry Henry a aussi une nouvelle carte de joueur légendaire…",
+    "resume": "Pour le Black Friday, Konami a lancé une grande campagne. Un ticket Platine permet de tenter de gagner jusqu'à 5 000 pièces eFootball™. Dates : du 12 novembre 2026 à 2 h au 3…",
+    "texte": [
+      "Pour le Black Friday, Konami a lancé une grande campagne. Un ticket Platine permet de tenter de gagner jusqu'à 5 000 pièces eFootball™.",
+      "Dates : du 12 novembre 2026 à 2 h au 3 décembre 2026 à 1 h 59 (heure de Dakar).",
+      "Thierry Henry reçoit une nouvelle carte de joueur légendaire, et un élément de stade lui rend hommage.",
+      "Cadeaux de connexion : un tirage gratuit « joueurs vedettes d'Arsenal », 2 jetons de compétence, 2 jetons de poste, 110 000 GP et 60 000 points d'expérience.",
+      "Événements : « Clubs de Londres » contre l'ordinateur, « Effort d'équipe » où une carte déjà gagnante ne peut plus être réutilisée, et « Clubs anglais » contre d'autres joueurs."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/9824139fec2b7590f85e8c365e60f1c38319349f.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/747195021920306146",
     "date": "2026-11-17T03:46:12Z",
     "categorie": "Actualités du jeu",
@@ -199,7 +322,14 @@
   },
   {
     "titre": "Big Time et Épique : Arsenal FC",
-    "resume": "Les cartes Big Time ont un design exclusif, inspiré d'une performance mémorable du joueur dans le match choisi. Ces joueurs peuvent parfois faire une « célébration monumentale »…",
+    "resume": "Arsenal est à l'honneur dans eFootball avec des cartes Big Time et Épiques. Les cartes Big Time s'inspirent d'un match mémorable du joueur. Certains peuvent refaire la célébration…",
+    "texte": [
+      "Arsenal est à l'honneur dans eFootball avec des cartes Big Time et Épiques.",
+      "Les cartes Big Time s'inspirent d'un match mémorable du joueur. Certains peuvent refaire la célébration exacte de leur but de ce jour-là, et les commentateurs ont parfois une phrase spéciale pour eux.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/ea80287f499518c263bdaffa35cd7b9c35ab4bb4.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/747195021920305966",
     "date": "2026-11-17T03:44:39Z",
     "categorie": "Actualités du jeu",
@@ -209,7 +339,14 @@
   },
   {
     "titre": "Épique : milieux de terrain du championnat anglais",
-    "resume": "En plus des 3 joueurs Épiques et des 8 joueurs vedettes listés, 139 autres joueurs en activité figurent dans la liste de joueurs spéciaux.",
+    "resume": "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux consacrée aux milieux de terrain du championnat anglais. On y trouve 3 joueurs Épiques, 8 joueurs vedettes et…",
+    "texte": [
+      "Konami ajoute dans eFootball une nouvelle liste de joueurs spéciaux consacrée aux milieux de terrain du championnat anglais. On y trouve 3 joueurs Épiques, 8 joueurs vedettes et 139 autres joueurs en activité.",
+      "Les cartes Épiques rappellent une grande performance réalisée par un joueur pendant une saison précise de sa carrière. Leur design est unique, inspiré de photos de cette saison.",
+      "Les joueurs vedettes ont des statistiques différentes de leur version standard, et on peut encore les faire progresser.",
+      "Recrutez-les pour renforcer votre équipe de rêve."
+    ],
+    "image": "https://clan.fastly.steamstatic.com/images/41218960/387fe02c0853c5f57b4331ffa6d9ec85323a5be6.png",
     "lien": "https://store.steampowered.com/news/app/1665460/view/701032668898263784",
     "date": "2026-11-11T00:08:09Z",
     "categorie": "Actualités du jeu",

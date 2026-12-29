@@ -22,13 +22,15 @@ import feedparser
 OUTPUT = Path(__file__).resolve().parent.parent / "data" / "articles.json"
 PER_FEED = 10  # derniers articles lus dans chaque flux
 MAX_ARTICLES = 60  # au-delà, les plus anciens sont retirés
-SUMMARY_LENGTH = 180  # court extrait seulement : l'article se lit chez son auteur
+SUMMARY_LENGTH = 180  # sur les cartes
+TEXT_LENGTH = 900  # sur la page de l'article : l'essentiel seulement, le reste se lit chez son auteur
 TIMEOUT = 20
 MAX_BYTES = 5_000_000
 USER_AGENT = "eFootArenaNews/1.0 (lecteur RSS)"
 # Service gratuit, sans compte : environ 5 000 caractères par jour. Le reste attend le passage suivant.
 TRANSLATOR = "https://api.mymemory.translated.net/get"
-MAX_TRANSLATIONS = 12
+TRANSLATION_BUDGET = 4500  # caractères par passage
+TRANSLATION_BYTES = 450  # taille maximale d'une demande
 
 # Les sites généralistes ne sont gardés que si le titre parle de football.
 FOOTBALL = re.compile(r"e-?football|ea sports fc|football|\bufl\b", re.I)
@@ -73,6 +75,44 @@ def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", plain).strip() or title
 
 
+# Fin des descriptions de vidéos : liens et réseaux sociaux, toujours les mêmes
+FOOTER = re.compile(r"^(【|for (all the latest|more (details|info))|website\s*:|follow us)", re.I)
+
+
+def paragraphs(value: str) -> list[str]:
+    """Premiers paragraphes d'un texte officiel, sans dépasser TEXT_LENGTH."""
+    lines, result, total = [], [], 0
+    for raw in re.sub(r"<br\s*/?>|</(p|li|div|h\d)>", "\n", value or "").split("\n"):
+        line = clean_text(raw).replace("\\", "").lstrip("*・• ")
+        if FOOTER.match(line):
+            break
+        if line:
+            lines.append(line)
+    title = ""
+    for i, line in enumerate(lines):
+        # Un intertitre (« Period ») est réuni à la ligne qu'il annonce
+        if len(line) < 40 and not re.search(r"[.!?:…]$", line) and i + 1 < len(lines):
+            title = title or line
+            continue
+        text, title = (f"{title} : {line}" if title else line), ""
+        if total + len(text) > TEXT_LENGTH:
+            if not result:
+                result.append(shorten(text, TEXT_LENGTH))
+            break
+        result.append(text)
+        total += len(text)
+    return result
+
+
+def find_image(entry, link: str) -> str | None:
+    video = re.search(r"youtube\.com/(?:watch\?v=|shorts/)([\w-]{11})", link)
+    if video:
+        return f"https://i.ytimg.com/vi/{video[1]}/hqdefault.jpg"
+    found = [m.get("url", "") for m in entry.get("media_content", []) if m.get("medium") == "image"]
+    found += re.findall(r'<img[^>]+src="([^"]+)"', entry.get("summary", ""))
+    return next((html.unescape(u) for u in found if u.startswith("https://")), None)
+
+
 def to_article(entry, feed: dict, now: datetime) -> dict | None:
     title, link = clean_text(entry.get("title", "")), clean_link(entry.get("link", ""))
     if not title or not link:
@@ -86,9 +126,13 @@ def to_article(entry, feed: dict, now: datetime) -> dict | None:
     # Certains sites commencent leur résumé par leur nom et le titre
     summary = re.sub(rf"^(?:\S+ )?{re.escape(title)}\s*", "", summary)
     official = feed["categorie"] != "Jeux de foot"
+    # Les autres sites ne donnent qu'un extrait : on n'affiche rien de plus
+    text = paragraphs(entry.get("summary", "")) if official else [summary] if summary else []
     return {
         "titre": shorten(title, 140),
-        "resume": shorten(summary),
+        "resume": shorten(" ".join(text)),
+        "texte": text,
+        "image": find_image(entry, link),
         "lien": link,
         "date": date.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "categorie": "Esport" if official and ESPORT.search(title) else feed["categorie"],
@@ -131,14 +175,29 @@ def translate(text: str, source: str) -> str:
     return result
 
 
+def translate_long(text: str, source: str, translator=translate) -> str:
+    """Le service refuse plus de 500 octets : on traduit par groupes de phrases."""
+    parts = [""]
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        joined = f"{parts[-1]} {sentence}".strip()
+        if len(joined.encode()) <= TRANSLATION_BYTES:
+            parts[-1] = joined
+        else:
+            parts.append(shorten(sentence, TRANSLATION_BYTES // 2) if len(sentence.encode()) > TRANSLATION_BYTES else sentence)
+    return " ".join(translator(p, source) for p in parts if p)
+
+
 def to_french(articles: list[dict], translator=translate) -> list[dict]:
     """Traduit les articles étrangers. En cas de panne, ils restent tels quels et seront repris au prochain passage."""
-    result, done, stopped = [], 0, False
+    result, done, spent, stopped = [], 0, 0, False
     for article in articles:
-        if article["langue"] != "fr" and not stopped and done < MAX_TRANSLATIONS:
+        cost = len(article["titre"]) + sum(map(len, article.get("texte", [])))
+        if article["langue"] != "fr" and not stopped and spent + cost <= TRANSLATION_BUDGET:
             try:
-                title, summary = (translator(article[k], article["langue"]) for k in ("titre", "resume"))
-                article = {**article, "titre": shorten(title, 160), "resume": shorten(summary, SUMMARY_LENGTH + 60), "langue": "fr", "titre_original": article["titre"]}
+                spent += cost
+                title = translator(article["titre"], article["langue"])
+                text = [translate_long(p, article["langue"], translator) for p in article.get("texte", [])]
+                article = {**article, "titre": shorten(title, 160), "resume": shorten(" ".join(text)), "texte": text, "langue": "fr", "titre_original": article["titre"]}
                 done += 1
             except Exception as error:
                 stopped = True

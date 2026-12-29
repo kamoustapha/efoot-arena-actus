@@ -32,8 +32,8 @@ class UpdateNews(unittest.TestCase):
         self.assertNotRegex(a["resume"], r"[<>#]|https?:")
 
     def test_titre_repete_dans_le_resume(self):
-        self.assertEqual(self.read(item("Mon titre", summary="Site.net Mon titre La suite"))[0]["resume"], "La suite")
-        self.assertEqual(self.read(item(summary="Début [&#8230;] L'article Titre est apparu en premier"))[0]["resume"], "Début…")
+        self.assertEqual(self.read(item("Mon titre", summary="Site.net Mon titre La suite"), categorie="Jeux de foot")[0]["resume"], "La suite")
+        self.assertEqual(self.read(item(summary="Début [&#8230;] L'article Titre est apparu en premier"), categorie="Jeux de foot")[0]["resume"], "Début…")
 
     def test_dix_derniers_du_plus_recent_au_plus_ancien(self):
         articles = self.read(*[item(f"Titre {d}", f"https://ex.com/{d}", f"{d:02} Dec 2026 10:00:00 +0000") for d in range(1, 16)])
@@ -66,6 +66,23 @@ class UpdateNews(unittest.TestCase):
         kept = news.merge(many, [])
         self.assertEqual((len(kept), kept[0]["titre"]), (news.MAX_ARTICLES, "T79"))
         self.assertEqual(news.merge(kept, []), kept)
+
+    def test_texte_et_image(self):
+        body = '<p><img src="https://ex.com/i.png"></p><p>Une phrase complète pour commencer.</p><p>Period</p><p>03/12/2026 - 17/12/2026</p><p>For all the latest news</p><p>Site</p>'
+        [a] = self.read(item(summary=body))
+        self.assertEqual(a["texte"], ["Une phrase complète pour commencer.", "Period : 03/12/2026 - 17/12/2026"])
+        self.assertEqual(a["image"], "https://ex.com/i.png")
+        self.assertEqual(self.read(item(link="https://www.youtube.com/shorts/vOYkW2Tnd1I"))[0]["image"], "https://i.ytimg.com/vi/vOYkW2Tnd1I/hqdefault.jpg")
+        self.assertIsNone(self.read(item(summary='<img src="javascript:x">'))[0]["image"])
+        long = self.read(item(summary="".join(f"<p>{'mot ' * 60}.</p>" for _ in range(9))))[0]["texte"]
+        self.assertLessEqual(sum(map(len, long)), news.TEXT_LENGTH)
+
+    def test_long_texte_traduit_par_morceaux(self):
+        sent = []
+        text = " ".join(f"Phrase numéro {i} avec quelques mots." for i in range(40))
+        self.assertEqual(news.translate_long(text, "en", lambda t, s: sent.append(t) or t), text)
+        self.assertGreater(len(sent), 1)
+        self.assertTrue(all(len(t.encode()) <= news.TRANSLATION_BYTES for t in sent))
 
     def test_traduction(self):
         english, french = self.read(item("Epic: Alex"), item("Déjà", "https://ex.com/b"))
